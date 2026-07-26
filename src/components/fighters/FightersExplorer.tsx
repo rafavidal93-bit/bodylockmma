@@ -9,6 +9,7 @@ import {
   getDivisionFighters,
   type Gender,
 } from "@/data/fighters";
+import { slugify } from "@/lib/slug";
 
 const TOTAL_LABEL = 500;
 
@@ -117,7 +118,7 @@ export default function FightersExplorer() {
           return (
             <Link
               key={f.rank}
-              href="/fighters/profile"
+              href={`/fighters/${slugify(f.name)}`}
               className={`bl-card-lift grid grid-cols-[40px_36px_1fr_60px] items-center gap-3 border px-4 py-[11px] sm:grid-cols-[56px_44px_1fr_120px_90px_60px] sm:gap-[14px] ${
                 top3
                   ? "border-border-strong bg-gradient-to-r from-surface-raised to-surface"

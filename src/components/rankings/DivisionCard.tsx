@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PhotoSlot from "@/components/PhotoSlot";
 import type { DivisionRanking } from "@/data/rankings";
+import { slugify } from "@/lib/slug";
 
 export default function DivisionCard({ division }: { division: DivisionRanking }) {
   return (
@@ -24,7 +25,7 @@ export default function DivisionCard({ division }: { division: DivisionRanking }
           return (
             <Link
               key={f.rank}
-              href="/fighters/profile"
+              href={`/fighters/${slugify(f.name)}`}
               className={`bl-card-lift grid grid-cols-[44px_40px_1fr_auto] items-center gap-3 border px-4 py-[11px] ${
                 isChamp
                   ? "border-border-strong bg-gradient-to-r from-surface-raised to-surface"
