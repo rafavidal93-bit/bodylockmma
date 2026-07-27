@@ -1,9 +1,10 @@
 import Link from "next/link";
-import PhotoSlot from "@/components/PhotoSlot";
+import CharacterPortrait from "@/components/CharacterPortrait";
 import type { DivisionRanking } from "@/data/rankings";
 import { slugify } from "@/lib/slug";
 
 export default function DivisionCard({ division }: { division: DivisionRanking }) {
+  const gender = division.id.includes("womens") ? "women" : "men";
   return (
     <div className="mb-4">
       <div className="flex items-center gap-3 py-[10px]">
@@ -39,7 +40,9 @@ export default function DivisionCard({ division }: { division: DivisionRanking }
               >
                 {isChamp ? "👑" : f.rank}
               </div>
-              <PhotoSlot label="" className="aspect-square grayscale border border-border-hairline bg-surface-alt" />
+              <div className="aspect-square overflow-hidden border border-border-hairline bg-surface-alt">
+                <CharacterPortrait name={f.name} gender={gender} />
+              </div>
               <div className="font-cond truncate text-[15px] font-bold uppercase text-white">
                 {f.name}
               </div>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import PhotoSlot from "@/components/PhotoSlot";
+import CharacterPortrait from "@/components/CharacterPortrait";
 import {
   MEN_DIVISIONS,
   WOMEN_DIVISIONS,
@@ -132,7 +132,9 @@ export default function FightersExplorer() {
               >
                 {String(f.rank).padStart(2, "0")}
               </div>
-              <PhotoSlot label="" className="aspect-square grayscale border border-border-hairline bg-surface-alt" />
+              <div className="aspect-square overflow-hidden border border-border-hairline bg-surface-alt">
+                <CharacterPortrait name={f.name} gender={gender} />
+              </div>
               <div className="font-cond truncate text-[15px] font-bold uppercase text-white sm:text-base">
                 {f.name}
               </div>

@@ -19,6 +19,7 @@ export interface FighterProfile {
   slug: string;
   name: string;
   nickname: string;
+  gender: "men" | "women";
   division: string;
   rank: number;
   record: string;
@@ -37,6 +38,7 @@ const marcusSilva: FighterProfile = {
     slug: "marcus-silva",
     name: "MARCUS SILVA",
     nickname: '"The Lock"',
+    gender: "men",
     division: "Lightweight",
     rank: 1,
     record: "18–2–0",

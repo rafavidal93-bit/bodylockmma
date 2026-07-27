@@ -1,10 +1,10 @@
-import PhotoSlot from "../PhotoSlot";
+import CharacterPortrait from "../CharacterPortrait";
 
 const PROSPECTS = [
-  { name: "L. Ferreira", division: "Featherweight", record: "9-0-0", country: "Brazil" },
-  { name: "A. Gadzhiev", division: "Lightweight", record: "8-0-0", country: "Russia" },
-  { name: "T. Okafor", division: "Welterweight", record: "7-1-0", country: "UK" },
-  { name: "M. Silva", division: "Bantamweight", record: "10-0-0", country: "Brazil" },
+  { name: "L. Ferreira", division: "Featherweight", record: "9-0-0", country: "Brazil", gender: "men" as const },
+  { name: "A. Gadzhiev", division: "Lightweight", record: "8-0-0", country: "Russia", gender: "men" as const },
+  { name: "T. Okafor", division: "Welterweight", record: "7-1-0", country: "UK", gender: "men" as const },
+  { name: "M. Silva", division: "Bantamweight", record: "10-0-0", country: "Brazil", gender: "men" as const },
 ];
 
 export default function RisingTalent() {
@@ -17,7 +17,9 @@ export default function RisingTalent() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {PROSPECTS.map((p) => (
           <a key={p.name} href="/rookies" className="bl-card-lift block border border-border">
-            <PhotoSlot label="Photo" className="aspect-[4/5] w-full" />
+            <div className="aspect-[4/5] w-full overflow-hidden">
+              <CharacterPortrait name={p.name} gender={p.gender} />
+            </div>
             <div className="p-3">
               <h3 className="font-cond text-lg font-bold uppercase text-text-primary">
                 {p.name}

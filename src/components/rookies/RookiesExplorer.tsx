@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import PhotoSlot from "@/components/PhotoSlot";
+import CharacterPortrait from "@/components/CharacterPortrait";
 import { FILTER_PILLS, PROSPECTS } from "@/data/rookies";
 import { slugify } from "@/lib/slug";
 
@@ -43,10 +43,9 @@ export default function RookiesExplorer() {
               href={`/fighters/${slugify(p.name)}`}
               className="bl-card-lift overflow-hidden border border-border bg-surface"
             >
-              <PhotoSlot
-                label="Photo"
-                className="aspect-[4/5] grayscale bg-gradient-to-b from-surface-raised to-surface-alt"
-              />
+              <div className="aspect-[4/5] overflow-hidden bg-gradient-to-b from-surface-raised to-surface-alt">
+                <CharacterPortrait name={p.name} gender={p.gender} />
+              </div>
               <div className="px-[18px] py-4">
                 <div className="font-cond text-lg font-bold uppercase text-white">
                   {p.name}

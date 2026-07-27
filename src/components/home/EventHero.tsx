@@ -1,4 +1,4 @@
-import PhotoSlot from "../PhotoSlot";
+import CharacterPortrait from "../CharacterPortrait";
 
 export default function EventHero() {
   return (
@@ -17,7 +17,9 @@ export default function EventHero() {
 
       <div className="relative mx-auto grid max-w-content grid-cols-1 gap-6 px-[28px] py-16 md:grid-cols-3">
         <div className="flex flex-col justify-end">
-          <PhotoSlot label="Fighter photo" className="aspect-[3/4] w-full" />
+          <div className="aspect-[3/4] w-full overflow-hidden">
+            <CharacterPortrait name="Makhachev" gender="men" />
+          </div>
           <h3 className="font-display mt-4 text-[clamp(30px,4vw,58px)] leading-[0.95] text-text-primary">
             Makhachev
           </h3>
@@ -47,7 +49,9 @@ export default function EventHero() {
         </div>
 
         <div className="flex flex-col justify-end items-end text-right">
-          <PhotoSlot label="Fighter photo" className="aspect-[3/4] w-full" />
+          <div className="aspect-[3/4] w-full overflow-hidden">
+            <CharacterPortrait name="Machado Garry" gender="men" />
+          </div>
           <h3 className="font-display mt-4 text-[clamp(30px,4vw,58px)] leading-[0.95] text-text-primary">
             Machado Garry
           </h3>

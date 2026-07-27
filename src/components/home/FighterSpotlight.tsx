@@ -1,4 +1,4 @@
-import PhotoSlot from "../PhotoSlot";
+import CharacterPortrait from "../CharacterPortrait";
 
 const RESULTS = [
   { opponent: "J. Della Maddalena", result: "win" },
@@ -27,8 +27,8 @@ export default function FighterSpotlight() {
             </div>
           </div>
 
-          <div className="relative">
-            <PhotoSlot label="Fighter photo" className="aspect-[3/4] w-full" />
+          <div className="relative aspect-[3/4] w-full overflow-hidden">
+            <CharacterPortrait name="Islam Makhachev" gender="men" />
             <p className="font-display absolute bottom-4 left-4 text-2xl text-text-primary">
               Islam Makhachev
             </p>

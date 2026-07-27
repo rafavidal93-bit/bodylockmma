@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoSlot from "@/components/PhotoSlot";
+import CharacterPortrait from "@/components/CharacterPortrait";
 import RookiesExplorer from "@/components/rookies/RookiesExplorer";
 import { PROSPECT_OF_MONTH } from "@/data/rookies";
 import { slugify } from "@/lib/slug";
@@ -45,10 +45,12 @@ export default function RookiesPage() {
               "radial-gradient(70% 140% at 15% 0%, rgba(214,50,170,.18), #1e1444 62%)",
           }}
         >
-          <PhotoSlot
-            label="Photo"
-            className="aspect-square grayscale border-b border-border sm:border-b-0 sm:border-r bg-gradient-to-b from-surface-raised to-surface-alt"
-          />
+          <div className="aspect-square overflow-hidden border-b border-border sm:border-b-0 sm:border-r bg-gradient-to-b from-surface-raised to-surface-alt">
+            <CharacterPortrait
+              name={PROSPECT_OF_MONTH.name}
+              gender={PROSPECT_OF_MONTH.gender}
+            />
+          </div>
           <div className="px-[28px] py-7 sm:py-7 sm:pr-[34px]">
             <div className="font-cond text-xs font-bold uppercase tracking-[0.16em] text-accent">
               Prospect of the Month

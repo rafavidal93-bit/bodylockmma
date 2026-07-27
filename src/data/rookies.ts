@@ -5,6 +5,7 @@ export interface ProspectOfMonth {
   finishRate: string;
   age: string;
   bio: string;
+  gender: "men" | "women";
 }
 
 export const PROSPECT_OF_MONTH: ProspectOfMonth = {
@@ -14,6 +15,7 @@ export const PROSPECT_OF_MONTH: ProspectOfMonth = {
   finishRate: "100%",
   age: "23",
   bio: "Undefeated at 10–0 with six first-round knockouts, the middleweight wrecking ball has finished every opponent inside the distance. Scouts have him a title contender within two years.",
+  gender: "men",
 };
 
 export interface Prospect {

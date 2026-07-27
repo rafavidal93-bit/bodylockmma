@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoSlot from "@/components/PhotoSlot";
+import CharacterPortrait from "@/components/CharacterPortrait";
 import { FIGHTER_PROFILES } from "@/data/fighterProfiles";
 
 function titleizeSlug(slug: string): string {
@@ -58,10 +58,9 @@ export default function FighterProfilePage({ params }: { params: { slug: string 
         }}
       >
         <div className="mx-auto grid max-w-content grid-cols-1 items-end gap-8 px-[28px] py-10 sm:grid-cols-[280px_1fr] lg:grid-cols-[360px_1fr] lg:gap-11">
-          <PhotoSlot
-            label="Fighter photo"
-            className="aspect-[3/4] grayscale border border-border-strong bg-gradient-to-b from-surface-raised to-surface-alt"
-          />
+          <div className="aspect-[3/4] overflow-hidden border border-border-strong bg-gradient-to-b from-surface-raised to-surface-alt">
+            <CharacterPortrait name={profile.name} gender={profile.gender} />
+          </div>
           <div className="pb-3">
             <div className="font-cond text-[13px] font-bold uppercase tracking-[0.16em] text-accent">
               {profile.division} · Rank #{profile.rank}
