@@ -26,7 +26,7 @@ export default function DivisionCard({ division }: { division: DivisionRanking }
             <Link
               key={f.rank}
               href={`/fighters/${slugify(f.name)}`}
-              className={`bl-card-lift grid grid-cols-[44px_40px_1fr_auto] items-center gap-3 border px-4 py-[11px] ${
+              className={`bl-card-lift grid grid-cols-[44px_40px_1fr] items-center gap-3 border px-4 py-[11px] ${
                 isChamp
                   ? "border-border-strong bg-gradient-to-r from-surface-raised to-surface"
                   : "border-border bg-surface"
@@ -42,9 +42,6 @@ export default function DivisionCard({ division }: { division: DivisionRanking }
               <PhotoSlot label="" className="aspect-square grayscale border border-border-hairline bg-surface-alt" />
               <div className="font-cond truncate text-[15px] font-bold uppercase text-white">
                 {f.name}
-              </div>
-              <div className="font-cond text-xs uppercase tracking-[0.06em] text-text-dim">
-                {f.record}
               </div>
             </Link>
           );
