@@ -1,65 +1,46 @@
-"use client";
-
-import { useState } from "react";
-import PhotoSlot from "@/components/PhotoSlot";
-import { BRANDS, FILTER_PILLS } from "@/data/brands";
+import BrandLogo from "./BrandLogo";
+import { BRANDS } from "@/data/brands";
 
 export default function BrandsExplorer() {
-  const [filter, setFilter] = useState<string>("All");
-
-  const visible = BRANDS.filter((b) => filter === "All" || b.category === filter);
-
   return (
-    <>
-      <section className="mx-auto max-w-content px-[28px] pb-3 pt-[30px]">
-        <div className="flex flex-wrap gap-[9px]">
-          {FILTER_PILLS.map((pill) => (
-            <button
-              key={pill}
-              onClick={() => setFilter(pill)}
-              className={`font-cond whitespace-nowrap px-4 py-[9px] text-[13px] font-semibold uppercase tracking-[0.06em] ${
-                filter === pill
-                  ? "border border-accent bg-accent/10 text-white"
-                  : "border border-border-strong bg-transparent text-text-dim"
-              }`}
-            >
-              {pill}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-content px-[28px] pb-[72px] pt-[22px]">
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-          {visible.map((b) => (
-            <div
-              key={b.name}
-              className="bl-card-lift overflow-hidden border border-border bg-surface"
-            >
-              <PhotoSlot
-                label="Logo"
-                className="aspect-[16/10] grayscale bg-gradient-to-br from-surface-raised to-[#190f33]"
-              />
-              <div className="px-[18px] py-4">
-                <div className="font-cond text-[17px] font-bold uppercase text-white">
-                  {b.name}
-                </div>
-                <div className="font-cond mt-1 text-[11px] uppercase tracking-[0.1em] text-accent">
-                  {b.category}
-                </div>
-                <div className="font-body mt-[6px] text-[13px] text-text-dim">
-                  {b.specialty}
-                </div>
+    <section className="mx-auto max-w-content px-[28px] py-[34px]">
+      <div className="flex flex-col gap-6">
+        {BRANDS.map((b) => (
+          <div
+            key={b.slug}
+            className="grid grid-cols-1 overflow-hidden border border-border-strong sm:grid-cols-[1fr_300px]"
+            style={{
+              background:
+                "radial-gradient(70% 160% at 85% 0%, rgba(214,50,170,.18), #1e1444 60%)",
+            }}
+          >
+            <div className="order-2 px-[28px] py-7 sm:order-1">
+              <div className="font-cond text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                {b.category}
               </div>
+              <h2 className="font-display mt-2 text-[28px] leading-[0.92] text-white sm:text-[36px] lg:text-[46px]">
+                {b.name.toUpperCase()}
+              </h2>
+              <p className="font-body mt-3 max-w-[52ch] text-[15px] leading-[1.6] text-text-muted">
+                {b.seoText}
+              </p>
+              <a
+                href={b.website}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="font-cond mt-[18px] inline-block bg-accent px-[22px] py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-black shadow-glow"
+              >
+                Visit brand
+              </a>
             </div>
-          ))}
-        </div>
-        {visible.length === 0 && (
-          <p className="font-body text-sm text-text-faint2">
-            No brands in this category yet — check back soon.
-          </p>
-        )}
-      </section>
-    </>
+            <BrandLogo
+              slug={b.slug}
+              name={b.name}
+              className="order-1 aspect-square border-b border-border sm:order-2 sm:aspect-auto sm:border-b-0 sm:border-l"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
