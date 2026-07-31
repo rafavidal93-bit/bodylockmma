@@ -4,15 +4,6 @@ import { useState } from "react";
 import PhotoSlot from "@/components/PhotoSlot";
 import { BRANDS, FILTER_PILLS } from "@/data/brands";
 
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className="font-cond text-xs tracking-[0.1em] text-accent">
-      {"★".repeat(rating)}
-      {"☆".repeat(5 - rating)}
-    </span>
-  );
-}
-
 export default function BrandsExplorer() {
   const [filter, setFilter] = useState<string>("All");
 
@@ -50,14 +41,14 @@ export default function BrandsExplorer() {
                 className="aspect-[16/10] grayscale bg-gradient-to-br from-surface-raised to-[#190f33]"
               />
               <div className="px-[18px] py-4">
-                <div className="flex items-center justify-between">
-                  <div className="font-cond text-[17px] font-bold uppercase text-white">
-                    {b.name}
-                  </div>
-                  <Stars rating={b.rating} />
+                <div className="font-cond text-[17px] font-bold uppercase text-white">
+                  {b.name}
                 </div>
-                <div className="font-cond mt-1 text-[11px] uppercase tracking-[0.1em] text-text-dim">
+                <div className="font-cond mt-1 text-[11px] uppercase tracking-[0.1em] text-accent">
                   {b.category}
+                </div>
+                <div className="font-body mt-[6px] text-[13px] text-text-dim">
+                  {b.specialty}
                 </div>
               </div>
             </div>

@@ -6,7 +6,7 @@ import { BRAND_OF_MONTH } from "@/data/brands";
 export const metadata: Metadata = {
   title: "Brands — Body Lock MMA",
   description:
-    "The leading MMA and BJJ gear brands, rated and reviewed by the Body Lock MMA community.",
+    "The leading MMA and BJJ gear brands, spotlighted by Body Lock MMA.",
 };
 
 export default function BrandsPage() {
@@ -29,7 +29,7 @@ export default function BrandsPage() {
           <div className="mt-[18px] h-1 w-16 bg-accent shadow-glow" />
           <p className="font-body mt-4 max-w-[60ch] text-base leading-[1.55] text-text-muted">
             The gear that defines the sport — the leading MMA and BJJ brands,
-            rated and reviewed by the Body Lock MMA community.
+            spotlighted by Body Lock MMA.
           </p>
         </div>
       </section>

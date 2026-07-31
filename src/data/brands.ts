@@ -4,30 +4,30 @@ export interface BrandOfMonth {
 }
 
 export const BRAND_OF_MONTH: BrandOfMonth = {
-  name: "IRONCLAD",
+  name: "VENUM",
   blurb:
-    "Hand-stitched competition gloves trusted by champions across three organisations. Built to survive war and worn by six of our current top 15.",
+    "One of the biggest names in combat sports gear. Venum has outfitted fighters and promotions worldwide with gloves, apparel, and equipment across MMA, boxing, and Muay Thai.",
 };
 
 export interface Brand {
   name: string;
   category: string;
-  rating: number;
+  specialty: string;
 }
 
 export const BRANDS: Brand[] = [
-  { name: "Ironclad", category: "Gloves", rating: 5 },
-  { name: "GuardUp", category: "Protective", rating: 4 },
-  { name: "OctaGear", category: "Apparel", rating: 4 },
-  { name: "FlowGi", category: "Gi / Kimono", rating: 5 },
-  { name: "StrikeLab", category: "Gloves", rating: 4 },
-  { name: "KO Nutrition", category: "Supplements", rating: 3 },
-  { name: "GrappleX", category: "Gi / Kimono", rating: 5 },
-  { name: "MatMonkey", category: "Apparel", rating: 4 },
-  { name: "CageArmor", category: "Protective", rating: 4 },
-  { name: "PoundForPound", category: "Apparel", rating: 5 },
-  { name: "TapTech", category: "Gloves", rating: 3 },
-  { name: "RollHard", category: "Gi / Kimono", rating: 4 },
+  { name: "Venum", category: "Gloves", specialty: "Fight gear worn by pros worldwide" },
+  { name: "Hayabusa", category: "Gloves", specialty: "Premium MMA & Muay Thai gloves" },
+  { name: "Fairtex", category: "Gloves", specialty: "Muay Thai-rooted striking gear" },
+  { name: "Engage", category: "Gloves", specialty: "Gloves & rashguards from India's fight scene" },
+  { name: "Wicked One", category: "Apparel", specialty: "French combat sports apparel since 1998" },
+  { name: "StreetX", category: "Apparel", specialty: "Aussie fight wear & streetwear since 2011" },
+  { name: "Champion", category: "Apparel", specialty: "Classic athletic apparel staple" },
+  { name: "Under Armour", category: "Apparel", specialty: "Global performance apparel giant" },
+  { name: "Tatami Fightwear", category: "Gi / Kimono", specialty: "BJJ gis & competition wear" },
+  { name: "Fuji Sports", category: "Gi / Kimono", specialty: "Grappling gis since 1972" },
+  { name: "Shock Doctor", category: "Protective", specialty: "Mouthguards & protective gear" },
+  { name: "Onnit", category: "Supplements", specialty: "Performance supplements" },
 ];
 
 export const FILTER_PILLS = [
